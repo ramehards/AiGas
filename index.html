@@ -1,189 +1,588 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-theme="dark">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>AiGas · AI加油站</title>
-<meta name="description" content="ChatGPT Plus、Claude Pro、Gemini Pro 等 AI 订阅代充，充到你自己的号。引流站，不做在线支付。">
-<style>
-  :root { --bg:#f6f7f9; --card:#fff; --ink:#111827; --muted:#6b7280; --line:#e5e7eb;
-    --accent:#2563eb; --accent-ink:#fff; --tag:#dbeafe; --tag-ink:#1d4ed8; --radius:14px; }
-  * { box-sizing:border-box; margin:0; padding:0; }
-  body { font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;
-    background:var(--bg); color:var(--ink); line-height:1.6; }
-  .wrap { max-width:1020px; margin:0 auto; padding:0 16px 64px; }
-  header.hero { text-align:center; padding:48px 16px 28px; }
-  header.hero h1 { font-size:34px; letter-spacing:.5px; }
-  header.hero h1 span { color:var(--accent); }
-  header.hero p.tagline { color:var(--muted); margin-top:8px; font-size:16px; }
-  .notice { background:#fffbeb; border:1px solid #fde68a; color:#92400e; border-radius:var(--radius);
-    padding:12px 16px; font-size:14px; margin:8px auto 0; max-width:760px; }
-  .updated { text-align:center; color:var(--muted); font-size:13px; margin-top:14px; }
-  h2.section { font-size:20px; margin:36px 0 14px; }
-  .steps { display:grid; grid-template-columns:repeat(4,1fr); gap:12px; }
-  .step { background:var(--card); border:1px solid var(--line); border-radius:var(--radius); padding:16px; }
-  .step b.num { display:inline-block; width:26px; height:26px; line-height:26px; text-align:center;
-    background:var(--accent); color:#fff; border-radius:50%; font-size:14px; margin-bottom:8px; }
-  .step h3 { font-size:15px; margin-bottom:4px; }
-  .step p { font-size:13px; color:var(--muted); }
-  .grid { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; }
-  .card { background:var(--card); border:1px solid var(--line); border-radius:var(--radius);
-    padding:20px; display:flex; flex-direction:column; position:relative; }
-  .card.featured { border-color:var(--accent); box-shadow:0 0 0 1px var(--accent); }
-  .badge { position:absolute; top:14px; right:14px; background:var(--tag); color:var(--tag-ink);
-    font-size:12px; padding:2px 8px; border-radius:999px; }
-  .card h3 { font-size:18px; padding-right:56px; }
-  .price { margin:10px 0 2px; }
-  .price b { font-size:26px; }
-  .price span { color:var(--muted); font-size:13px; }
-  .official { color:var(--muted); font-size:13px; }
-  .periods { margin:12px 0; display:flex; flex-wrap:wrap; gap:6px; }
-  .periods span { background:var(--bg); border:1px solid var(--line); border-radius:8px;
-    padding:3px 9px; font-size:13px; }
-  .card ul { list-style:none; margin:4px 0 12px; flex:1; }
-  .card ul li { font-size:14px; padding-left:18px; position:relative; margin-bottom:4px; }
-  .card ul li::before { content:"✓"; position:absolute; left:0; color:var(--accent); }
-  .meta { font-size:13px; color:var(--muted); margin-bottom:4px; }
-  .meta b { color:var(--ink); font-weight:600; }
-  .note { font-size:13px; color:var(--muted); margin:8px 0 12px; }
-  .cta { display:block; text-align:center; background:var(--accent); color:var(--accent-ink);
-    text-decoration:none; border-radius:10px; padding:11px; font-size:15px; font-weight:600;
-    border:0; width:100%; cursor:pointer; }
-  .cta:hover { opacity:.92; }
-  .cta.disabled { background:#9ca3af; cursor:not-allowed; }
-  .faq { background:var(--card); border:1px solid var(--line); border-radius:var(--radius); padding:8px 20px; }
-  .faq details { border-bottom:1px solid var(--line); padding:12px 0; }
-  .faq details:last-child { border-bottom:0; }
-  .faq summary { cursor:pointer; font-weight:600; font-size:15px; }
-  .faq p { color:var(--muted); font-size:14px; margin-top:6px; }
-  footer { text-align:center; color:var(--muted); font-size:13px; margin-top:40px; }
-  .toast { position:fixed; left:50%; bottom:28px; transform:translateX(-50%);
-    background:#111827; color:#fff; padding:10px 18px; border-radius:999px; font-size:14px;
-    opacity:0; pointer-events:none; transition:opacity .25s; }
-  .toast.show { opacity:1; }
-  .error { background:#fef2f2; border:1px solid #fecaca; color:#991b1b; border-radius:var(--radius);
-    padding:16px; margin-top:24px; font-size:14px; }
-  @media (max-width:760px) {
-    .grid { grid-template-columns:1fr; }
-    .steps { grid-template-columns:repeat(2,1fr); }
-    header.hero h1 { font-size:26px; }
-  }
-</style>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>TokenPulse 智价雷达 — AI 订阅 · API 中转 · GPU · Mac 托管</title>
+<meta name="description" content="比较 AI 订阅、API 中转、GPU 和 Mac 托管的含费价格、质保与信用分，按实际用量估算每月开销。">
+<link rel="icon" href="pulse.svg" type="image/svg+xml">
+<script>try { if (localStorage.getItem('tp:theme') === 'light') document.documentElement.dataset.theme = 'light'; } catch {}</script>
+<link rel="stylesheet" href="styles.css">
 </head>
 <body>
-<div class="wrap">
-  <header class="hero">
-    <h1 id="site-name">AiGas <span>· AI加油站</span></h1>
-    <p class="tagline" id="site-tagline">AI 订阅代充 · 充到你自己的号</p>
-    <p class="notice" id="site-notice"></p>
-    <p class="updated" id="site-updated"></p>
-  </header>
 
-  <h2 class="section">下单流程</h2>
-  <div class="steps" id="steps"></div>
-
-  <h2 class="section">主推商品</h2>
-  <div class="grid" id="featured"></div>
-
-  <h2 class="section">更多商品</h2>
-  <div class="grid" id="more"></div>
-
-  <h2 class="section">常见问题</h2>
-  <div class="faq" id="faq"></div>
-
-  <footer id="footer">AiGas · AI加油站 · 本站为引流站，不做在线购买、支付与兑换。</footer>
+<!-- ==================== TOP PROMO BAR ==================== -->
+<div class="promo-bar" id="promoBar">
+  <span>演示行情 · <strong id="promoOffer">Cursor Pro 独享</strong></span>
+  <a href="#detail/cursor">立即比价 →</a>
+  <button class="promo-close" aria-label="关闭公告" onclick="document.getElementById('promoBar').style.display='none'">×</button>
 </div>
-<div class="toast" id="toast"></div>
 
-<script>
-let CONTACT = { wechat: "", label: "加微信下单" };
+<!-- ==================== STICKY HEADER ==================== -->
+<header>
+  <div class="wrap nav">
+    <button class="brand" onclick="switchView('home')">
+      <img src="pulse.svg" width="26" height="26" alt="">
+      <span class="brand-name">TokenPulse</span>
+    </button>
 
-function toast(msg) {
-  const t = document.getElementById("toast");
-  t.textContent = msg;
-  t.classList.add("show");
-  setTimeout(() => t.classList.remove("show"), 2200);
-}
+    <nav class="nav-links" aria-label="主导航">
+      <button class="nav-link active" data-view="home" onclick="switchView('home')">首页</button>
+      <button class="nav-link" data-view="plaza" onclick="switchView('plaza')">比价广场</button>
+      <button class="nav-link" data-view="rankings" onclick="switchView('rankings')">实测排行</button>
+      <button class="nav-link" data-view="compare" onclick="switchView('compare')">全栈对比</button>
+      <button class="nav-link" data-view="business" onclick="switchView('business')">商务与 Pro</button>
+      <button class="nav-link" data-view="trust" onclick="switchView('trust')">防坑与入驻</button>
+    </nav>
 
-async function copyWechat(btn) {
-  const id = CONTACT.wechat;
-  if (!id) { toast("微信号还没填，请直接联系客服"); return; }
-  try {
-    await navigator.clipboard.writeText(id);
-    toast("微信号已复制：" + id);
-  } catch (e) {
-    toast("微信号：" + id);
-  }
-}
+    <div class="nav-actions">
+      <button class="icon-btn" onclick="openCmd()" title="全局搜索">⌘K</button>
+      <button class="icon-btn" id="themeBtn" onclick="toggleTheme()">浅色</button>
+      <button class="nav-cta" onclick="switchView('compare')">算全栈账单</button>
+      <button class="icon-btn hamburger" aria-label="打开导航" onclick="toggleDrawer(true)">☰</button>
+    </div>
+  </div>
+</header>
 
-function el(html) {
-  const d = document.createElement("div");
-  d.innerHTML = html.trim();
-  return d.firstElementChild;
-}
+<dialog class="drawer" id="drawer" aria-label="导航" onclick="if(event.target===this)toggleDrawer(false)">
+  <div class="drawer-panel">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+      <strong>TokenPulse</strong>
+      <button class="icon-btn" onclick="toggleDrawer(false)">×</button>
+    </div>
+    <button class="drawer-link active" data-view="home" onclick="switchView('home');toggleDrawer(false)">首页</button>
+    <button class="drawer-link" data-view="plaza" onclick="switchView('plaza');toggleDrawer(false)">比价广场</button>
+    <button class="drawer-link" data-view="rankings" onclick="switchView('rankings');toggleDrawer(false)">实测排行</button>
+    <button class="drawer-link" data-view="compare" onclick="switchView('compare');toggleDrawer(false)">全栈对比</button>
+    <button class="drawer-link" data-view="business" onclick="switchView('business');toggleDrawer(false)">商务与 Pro</button>
+    <button class="drawer-link" data-view="trust" onclick="switchView('trust');toggleDrawer(false)">防坑与入驻</button>
+  </div>
+</dialog>
+<noscript>请启用 JavaScript 以加载比价数据。</noscript>
+<p id="loadError" role="alert" hidden>无法加载比价数据，请通过 HTTP 访问并检查 products.json。<button class="btn btn-soft" onclick="location.reload()">重试</button></p>
+<main>
+<section id="view-home" class="view active">
+  <div class="hero-wrap dot-grid">
+    <div class="hero-glow-layer"></div>
+    <div class="wrap hero-inner">
+      <div class="hero-eyebrow">
+        <span class="brand-dot" style="width:6px;height:6px;box-shadow:none;"></span>
+        AI 订阅 · API 中转 · GPU 算力 · Mac 托管
+      </div>
 
-function productCard(p) {
-  const card = el(`<article class="card ${p.badge === "主推" ? "featured" : ""}">
-    ${p.badge ? `<span class="badge">${p.badge}</span>` : ""}
-    <h3>${p.name}</h3>
-    <p class="price"><b>${p.price}</b><span>${p.unit || "/月"}</span></p>
-    <p class="official">${p.official_price || ""}</p>
-    <div class="periods">${(p.periods || []).map(x => `<span>${x.label} ${x.price}</span>`).join("")}</div>
-    <ul>${(p.highlights || []).map(h => `<li>${h}</li>`).join("")}</ul>
-    <p class="meta"><b>到账：</b>${p.delivery || ""}</p>
-    <p class="meta"><b>质保：</b>${p.warranty || ""}</p>
-    ${p.note ? `<p class="note">${p.note}</p>` : ""}
-    <button class="cta">${CONTACT.label || "加微信下单"}</button>
-  </article>`);
-  card.querySelector(".cta").addEventListener("click", copyWechat);
-  return card;
-}
+      <h1 class="hero-title">
+        同款 AI 资源，<span>多家比价</span>
+      </h1>
 
-async function load() {
-  let data;
-  try {
-    const res = await fetch("products.json", { cache: "no-store" });
-    if (!res.ok) throw new Error("HTTP " + res.status);
-    data = await res.json();
-  } catch (e) {
-    document.getElementById("featured").innerHTML =
-      `<div class="error">商品数据加载失败：请用 HTTP 方式打开本站（例如部署到 GitHub Pages 后访问），直接双击打开本地文件时浏览器不允许读取 products.json。</div>`;
-    return;
-  }
+      <p class="hero-sub">
+        一次对比不同供应商的含费到手价、交付方式、质保和信用分。
+      </p>
 
-  CONTACT = { wechat: (data.contact && data.contact.wechat) || "", label: (data.contact && data.contact.wechat_label) || "加微信下单" };
-  document.getElementById("site-name").innerHTML = (data.site && data.site.name) || "AiGas · AI加油站";
-  document.title = (data.site && data.site.name) || "AiGas · AI加油站";
-  document.getElementById("site-tagline").textContent = (data.site && data.site.tagline) || "";
-  document.getElementById("site-notice").textContent = (data.site && data.site.notice) || "";
-  document.getElementById("site-updated").textContent =
-    "价格采集于 " + ((data.site && data.site.updated) || "") + "，实际以下单时客服报价为准";
+      <div class="hero-search">
+        <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--emerald)" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+        <input type="search" id="heroSearch" aria-label="搜索资源" placeholder="搜索 ChatGPT、Claude、4090 或 M4…" onkeydown="if(event.key==='Enter' && !event.isComposing)runHeroSearch()" />
+        <button class="btn btn-mint btn-sm" onclick="runHeroSearch()">比价</button>
+      </div>
 
-  const steps = document.getElementById("steps");
-  (data.how_it_works || []).forEach(s => {
-    steps.appendChild(el(`<div class="step"><b class="num">${s.step}</b><h3>${s.title}</h3><p>${s.text}</p></div>`));
-  });
+      <div class="hero-ctas">
+        <button class="btn btn-emerald" onclick="switchView('plaza')">探索比价广场 →</button>
+        <button class="btn btn-ghost" onclick="switchView('compare')">全栈 TCO 配单器</button>
+      </div>
 
-  const featured = document.getElementById("featured");
-  const more = document.getElementById("more");
-  (data.products || []).forEach(p => {
-    (p.badge === "主推" ? featured : more).appendChild(productCard(p));
-  });
+      </div>
+    </div>
+    <div class="wrap-narrow">
+      <div class="board-head"><div><div class="band-eye">SUPPLIER RADAR</div><h2>同款报价</h2></div><span class="hint" id="marketStats"></span></div>
+      <div id="quickPicks" class="cat-pills"></div>
+      <div id="homeBoard"></div>
+      <div class="triage-strip">
+        <a class="triage-pill" href="#plaza" onclick="resetCatalog('sub')">
+          <div><h4>订阅新手 · 看官方低价区</h4><p>并排对比裸低价、30 天质保与菲/土区官价</p></div>
+          <span class="mono" style="color:var(--emerald);font-weight:700;">→</span>
+        </a>
+        <a class="triage-pill" href="#rankings" onclick="setRankCatByName('api')">
+          <div><h4>开发者 · 查 API 验真排行</h4><p>7 天样本量、指纹一致与隐藏多计检测</p></div>
+          <span class="mono" style="color:var(--emerald);font-weight:700;">→</span>
+        </a>
+        <a class="triage-pill" href="#compare">
+          <div><h4>小团队 · 配全栈 AI 账单</h4><p>订阅 + API + GPU + Mac 托管一页算清</p></div>
+          <span class="mono" style="color:var(--emerald);font-weight:700;">→</span>
+        </a>
+    </div>
+  </div>
 
-  const faq = document.getElementById("faq");
-  (data.faq || []).forEach(f => {
-    faq.appendChild(el(`<details><summary>${f.q}</summary><p>${f.a}</p></details>`));
-  });
+  <!-- Dual-Row Smooth Marquee (ModelGo flat cards!) -->
+  <div class="band" style="padding-top:20px;">
+    <div class="wrap">
+      <div class="band-head">
+        <div class="band-eye">MARKET PULSE</div>
+        <h2 class="band-title">热门资源，含费价格一览</h2>
+        <p class="band-sub">点击查看各渠道报价与质保条件 · 以下为演示快照</p>
+      </div>
+    </div>
+    <div class="marquee-wrap">
+      <div class="marquee-row" id="mqRow1"></div>
+      <div class="marquee-row reverse" id="mqRow2"></div>
+    </div>
+  </div>
 
-  // 没有填微信号时，按钮置灰提示
-  if (!CONTACT.wechat) {
-    document.querySelectorAll(".cta").forEach(b => {
-      b.classList.add("disabled");
-      b.textContent = "加微信下单（微信号待填写）";
-    });
-  }
-}
-load();
-</script>
+  <!-- Horizon Arc + Tabbed macOS Interactive Tool Showcase -->
+  <div class="horizon-arc"></div>
+  <div class="band" style="padding-top:28px;">
+    <div class="wrap">
+      <div class="band-head">
+        <div class="band-eye">INTERACTIVE TOOLS</div>
+        <h2 class="band-title">不止比价，更能算账与验真</h2>
+        <p class="band-sub">勾选常用订阅实时算年省金额，或预览 API 防掺水测速战报卡</p>
+      </div>
+
+      <div class="mac-window">
+        <div class="mac-chrome">
+          <div class="mac-dots">
+            <span style="background:rgba(255,255,255,0.18)"></span>
+            <span style="background:rgba(255,255,255,0.18)"></span>
+            <span style="background:rgba(255,255,255,0.18)"></span>
+          </div>
+          <div class="mac-tabs">
+            <button class="mac-tab active" onclick="switchMacTool('calc', this)">订阅省钱计算器</button>
+            <button class="mac-tab" onclick="switchMacTool('bench', this)">API 防掺水战报卡</button>
+          </div>
+          <span class="mono" style="font-size:11px;color:var(--ink-3);">演示快照</span>
+        </div>
+
+        <div class="mac-body" id="tool-calc">
+          <div class="two-col" style="align-items:center;">
+            <div id="homeSubscriptions"></div>
+            <div style="background:var(--bg-well);border:1px solid var(--border);border-radius:var(--r-md);padding:28px;text-align:center;">
+              <div style="font-size:12.5px;color:var(--ink-2);margin-bottom:8px;">按当前组合，一年预计可省</div>
+              <div class="mono" style="font-size:44px;font-weight:700;color:var(--emerald);line-height:1.1;" id="homeYearSave">¥1,662</div>
+              <div style="font-size:13px;color:var(--ink-3);margin:10px 0 22px;">
+                月度账单 <s class="mono" id="homeOff">¥432</s> → <strong class="mono" style="color:var(--ink)" id="homeOpt">¥293.5</strong>
+              </div>
+              <button class="btn btn-mint" style="width:100%;" onclick="useHomePlan()">展开全栈配单 →</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="mac-body" id="tool-bench" style="display:none;">
+          <div class="two-col" style="align-items:center;">
+            <div>
+              <div style="font-size:15px;font-weight:600;margin-bottom:8px;">切换预设中转站预览验真快照</div>
+                <p style="font-size:13px;color:var(--ink-2);margin-bottom:16px;">查看首字延迟、输出速度和额外计费。演示使用本地样本，无需 API Key。</p>
+              <div class="field">
+                <select class="clean-select" style="width:100%;height:42px;padding:0 12px;" id="macBenchSel" onchange="renderMacBench()">
+                  <option value="relayone">RelayOne 官转（94 分 · 无多计）</option>
+                  <option value="deepgate">DeepGate 企业线（92 分 · 可开票）</option>
+                  <option value="lowprice">LowPriceAPI（39 分 · 多计告警）</option>
+                </select>
+              </div>
+              <button class="btn btn-ghost btn-sm" onclick="switchView('rankings');setRankCatByName('api')">查看完整 API 实测排行 →</button>
+            </div>
+            <div style="background:var(--ad-bg);border:1px solid var(--border);border-radius:var(--r-md);padding:22px;color:#F1F5F9;" id="macBenchCard"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="pillars">
+        <div class="pillar">
+          <h3>含费到手价 + 官方锚点</h3>
+            <p>到手价已包含通道手续费。查看各店铺的费用明细，再与不同地区的官方定价对照。</p>
+        </div>
+        <div class="pillar">
+          <h3>统一信用分与防掺水实测</h3>
+          <p>结合 WHOIS 域名年限、质保条款、模型指纹与隐藏多计检测，所有性能数据强制标明样本量 n。</p>
+        </div>
+        <div class="pillar">
+          <h3>不碰交易 · 商业强隔离</h3>
+            <p>广告单独标注，不参与比价与评分。本站只提供信息，不收款或提供交易担保。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== VIEW 2: PLAZA (V1 3-CARD SPOTLIGHT × V3 /zh/models) ==================== -->
+<section id="view-plaza" class="view">
+  <div class="ambient-top">
+    <div class="wrap">
+      <div class="plaza-hero">
+        <h1 class="plaza-title">比价广场</h1>
+        <div class="plaza-trust">
+          <span class="trust-chip"><i></i>含费到手价 · 默认仅看质保或实测</span>
+          <span class="trust-chip"><i></i>覆盖订阅 / API / GPU / Mac 托管</span>
+          <span class="trust-chip"><i></i>演示数据 · 非实时行情</span>
+        </div>
+      </div>
+
+      <!-- V1 3-Card Featured Spotlight (Obsidian Emerald!) -->
+        <div class="plaza-layout">
+          <form class="side-card" id="filters">
+          <div class="side-group">
+              <div class="switch-row">
+                <span>仅看质保 / 实测</span>
+                <button type="button" role="switch" aria-checked="true" class="toggle-switch on" id="safeSwitch" aria-label="仅看质保实测" onclick="toggleSafeOnly()"></button>
+            </div>
+          </div>
+          <div class="side-group">
+            <div class="side-head"><span>信用等级</span></div>
+            <label class="side-check"><span><input type="radio" name="creditMin" value="0" checked onchange="renderCatalog()" /> 全部渠道</span><em>16</em></label>
+            <label class="side-check"><span><input type="radio" name="creditMin" value="80" onchange="renderCatalog()" /> 稳健优选 ≥80</span><em>11</em></label>
+            <label class="side-check"><span><input type="radio" name="creditMin" value="60" onchange="renderCatalog()" /> 常规以上 ≥60</span><em>13</em></label>
+          </div>
+          <div class="side-group">
+            <div class="side-head"><span>资源来源</span></div>
+            <label class="side-check"><span><input type="checkbox" class="flt-src" value="official" checked onchange="renderCatalog()" /> 官方 / 商业云</span></label>
+            <label class="side-check"><span><input type="checkbox" class="flt-src" value="verified" checked onchange="renderCatalog()" /> 核验第三方</span></label>
+            <label class="side-check"><span><input type="checkbox" class="flt-src" value="indie" checked onchange="renderCatalog()" /> 个人小微店铺</span></label>
+          </div>
+          <div class="side-group">
+            <div class="side-head"><span>价格上限</span><span class="mono" style="color:var(--ink-3);" id="maxPriceLabel">不限</span></div>
+              <input type="range" aria-label="价格上限" style="width:100%;accent-color:var(--emerald-solid);" id="maxPriceRange" min="1" max="1200" step="1" value="1200" oninput="renderCatalog()" />
+          </div>
+            <button type="button" class="btn btn-ghost btn-sm" onclick="resetCatalog()">重置筛选</button>
+          </form>
+
+        <div>
+          <div class="ctrl-row">
+            <input type="search" class="search-input" id="catalogSearch" aria-label="搜索比价广场" placeholder="搜索 ChatGPT、Claude、4090、Mac mini M4…" oninput="renderCatalog()" />
+            <select class="clean-select" aria-label="供应商排序" style="height:40px;padding:0 12px;" id="catalogSort" onchange="renderCatalog()">
+              <option value="price">含费价从低到高</option>
+              <option value="credit">信用分从高到低</option>
+              <option value="save">省幅从高到低</option>
+            </select>
+            <button class="btn btn-soft" id="layoutBtn" onclick="toggleCatalogLayout()">资源卡片</button>
+          </div>
+          <div class="cat-pills" id="catPills" aria-label="按品类筛选，数字为匹配报价数"></div>
+          <div id="catalogBoard"></div>
+          <div class="catalog-grid" id="catalogGrid"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== VIEW 3: RANKINGS (V3 BENTO + SCATTER + 68px TABLE) ==================== -->
+<section id="view-rankings" class="view">
+  <div class="ambient-top">
+    <div class="wrap">
+      <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:20px;">
+        <div>
+          <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:6px;">
+            <h1 style="font-size:32px;font-weight:700;letter-spacing:-0.03em;">实测排行</h1>
+            <span class="pill pill-muted mono">演示快照 · 2026-12-19</span>
+          </div>
+          <p style="font-size:13.5px;color:var(--ink-2);">以信用分、实测样本量与真实含费成本做跨维度排序</p>
+        </div>
+        <button class="btn btn-ghost btn-sm" onclick="switchView('plaza')">返回比价广场 ↗</button>
+      </div>
+
+      <div class="rank-subnav">
+        <div class="underline-tabs">
+          <button class="u-tab active" data-rcat="api" onclick="setRankCat('api', this)">API 中转</button>
+          <button class="u-tab" data-rcat="sub" onclick="setRankCat('sub', this)">AI 订阅</button>
+          <button class="u-tab" data-rcat="gpu" onclick="setRankCat('gpu', this)">GPU 算力</button>
+          <button class="u-tab" data-rcat="mac" onclick="setRankCat('mac', this)">Mac 托管</button>
+        </div>
+        <div class="seg-toggle">
+          <button class="seg-btn active" id="segAll" onclick="setRankScope('all')">全部收录</button>
+          <button class="seg-btn" id="segVerified" onclick="setRankScope('verified')">仅看 ≥80 分优选</button>
+        </div>
+      </div>
+
+      <div class="bento-overview">
+        <div class="tile">
+          <div class="tile-title"><span id="top5Title">API 中转 Top 5</span><span class="mono" style="font-size:11px;color:var(--ink-3);font-weight:400;">信用分 / 100</span></div>
+          <div id="top5List"></div>
+        </div>
+        <div class="kpi-grid" id="rankKpis"></div>
+      </div>
+
+      <div class="scatter-layout">
+        <div class="tile">
+          <div class="tile-title" style="margin-bottom:8px;">
+            <span>多维分析 · 信用分 × 成本</span>
+            <span style="font-size:11.5px;color:var(--ink-3);font-weight:400;">● n≥100 · ○ 样本观察中</span>
+          </div>
+          <svg class="scatter-svg" id="scatterSvg" viewBox="0 0 640 280"></svg>
+        </div>
+        <div class="tile">
+          <div class="tile-title"><span>近 7 日热度变化</span></div>
+          <div id="growthList"></div>
+        </div>
+      </div>
+
+      <div class="tile-title" style="margin-bottom:12px;"><span>完整榜单</span></div>
+      <div class="table-shell">
+        <table>
+          <thead><tr><th>#</th><th>名称 / 来源</th><th>状态</th><th>信用分</th><th>含费价</th><th>样本量</th><th>操作</th></tr></thead>
+          <tbody id="rankTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== VIEW 4: COMPARE / STACK TCO (V3 /zh/compare) ==================== -->
+<section id="view-compare" class="view">
+  <div class="ambient-top">
+    <div class="wrap-narrow">
+      <div class="cmp-hero">
+        <div>
+          <div style="font-size:12.5px;color:var(--ink-3);margin-bottom:6px;">全栈 AI 账单对比</div>
+          <h1 class="cmp-h1">比较全栈成本，<br/>再决定<span>如何搭配</span></h1>
+          <p style="font-size:15px;color:var(--ink-2);max-width:450px;">输入月度用量，对照组合报价和常规直购费用。以下估算使用演示价格。</p>
+        </div>
+
+        <div class="cmp-panel">
+          <div style="font-size:12px;color:var(--ink-3);margin-bottom:8px;">场景预设</div>
+          <select class="clean-select cmp-select-lg" id="cmpScenario" onchange="applyCmpScenario()">
+            <option value="indie">独立全栈开发（IDE + API + Mac）</option>
+            <option value="agent">Agent 24h 自动化（高频 API + M4）</option>
+            <option value="media">视觉 / 视频 / 推理（弹性 GPU + API）</option>
+            <option value="team">小团队办公（企业专线 + M4 Pro）</option>
+            <option value="custom">自选资源</option>
+          </select>
+          <div class="cmp-divider"></div>
+          <div style="font-size:12px;color:var(--ink-3);margin-bottom:10px;">每月用量（你的预估）</div>
+          <div class="cmp-3col">
+            <div class="cmp-field"><label>API 官价 ($)</label><input type="number" id="inApiUsd" value="40" min="0" max="500" oninput="renderCompare()" /></div>
+            <div class="cmp-field"><label>GPU 时长 (h)</label><input type="number" id="inGpuHrs" value="0" min="0" max="720" oninput="renderCompare()" /></div>
+            <div class="cmp-field"><label>选型偏好</label><select class="clean-select" id="inPolicy" onchange="applyPolicy()"><option value="balanced">质保均衡</option><option value="cheapest">低价优先</option><option value="compliant">企业专线</option><option value="custom">自选</option></select></div>
+          </div>
+          <details id="planDetails"><summary>自选订阅、API、GPU 和 Mac</summary><div id="planFields"></div></details>
+        </div>
+      </div>
+
+      <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:20px;">
+        <h2 style="font-size:20px;font-weight:700;">预计每月费用</h2>
+        <span class="mono" style="font-size:12px;color:var(--ink-3);">单位：人民币 / 月</span>
+      </div>
+
+      <div class="cmp-providers" id="cmpProviders"></div>
+      <div class="savings-banner" id="cmpSavingsBanner"></div>
+      <div style="text-align:center;color:var(--ink-3);font-size:12.5px;display:flex;flex-direction:column;align-items:center;gap:14px;">
+        <p id="cmpFootNote"></p>
+        <button class="btn btn-mint btn-lg" onclick="copyPlan()">复制配单方案</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== VIEW 5: BUSINESS & PRO (V1 STRUCTURE × MODELGO OBSIDIAN) ==================== -->
+<section id="view-business" class="view">
+  <div class="ambient-top">
+    <div class="wrap">
+      <div style="margin-bottom:26px;">
+        <div class="band-eye" style="text-align:left;">TRANSPARENT PARTNER CENTER</div>
+        <h1 style="font-size:32px;font-weight:700;letter-spacing:-0.025em;margin-bottom:6px;">把你的服务展示给正在比较 AI 价格的人</h1>
+        <p style="font-size:14px;color:var(--ink-2);">流量与席位均为演示数据，可在本地预览广告、生成合作意向。自然排名与信用分不出售。</p>
+      </div>
+
+      <!-- V1 4-KPI Public Traffic Strip -->
+      <div class="biz-kpi-strip">
+        <div class="biz-kpi"><div class="biz-kpi-lbl">近 30 天真实 UV（演示）</div><div class="biz-kpi-val">128,450</div></div>
+        <div class="biz-kpi"><div class="biz-kpi-lbl">商家导流点击</div><div class="biz-kpi-val" style="color:var(--emerald)">79,210</div></div>
+        <div class="biz-kpi"><div class="biz-kpi-lbl">样本店铺参考转化</div><div class="biz-kpi-val">8% – 22%</div></div>
+        <div class="biz-kpi"><div class="biz-kpi-lbl">海外访客占比</div><div class="biz-kpi-val">31.4%</div></div>
+      </div>
+
+      <!-- V1 2-Col: Merchant Pro SaaS + Live WYSIWYG Ad Configurator -->
+      <div class="two-col">
+        <div class="tile" style="border-color:var(--border-emerald);padding:26px;">
+          <span class="pill pill-pro" style="margin-bottom:12px;">MERCHANT PRO SAAS</span>
+          <h3 style="font-size:20px;font-weight:700;margin-bottom:6px;">商家 Pro（不卖排名 · 卖效率）</h3>
+          <div class="mono" style="margin:10px 0 6px;"><span style="font-size:34px;font-weight:700;color:var(--emerald);">¥199</span><span style="font-size:13px;color:var(--ink-3);"> / 年（早鸟示意）</span></div>
+          <ul class="pro-list">
+            <li>✓ <strong>全站永不被同款折叠</strong>，独立成行最大化曝光</li>
+            <li>✓ <strong>每小时高频同步库存与价格</strong>，抢占降价窗口</li>
+            <li>✓ <strong>48h 免排队直通核验</strong>，加速进入公开比价</li>
+            <li>✓ <strong>TG 经营雷达</strong>：断货告警 + 每月「距前三差价」推送</li>
+            <li>✓ <strong>实底 PRO 效率徽章</strong>（不影响 0–100 信用评分）</li>
+          </ul>
+          <button class="btn btn-mint" style="width:100%;" onclick="switchTrust('join');switchView('trust')">填写商家资料 →</button>
+        </div>
+
+        <div class="tile" style="padding:26px;">
+          <h3 style="font-size:19px;font-weight:700;margin-bottom:6px;">自助隔离广告位配置（所见即所得）</h3>
+          <p style="font-size:13px;color:var(--ink-2);margin-bottom:18px;">所有商业推广固定使用深海藏青 × 金色容器，与自然报价强视觉隔离：</p>
+
+          <div class="two-col" style="gap:10px;margin-bottom:10px;">
+            <div class="field" style="margin:0;">
+              <label>投放位置</label>
+              <select class="clean-select" id="bizSlot" onchange="updateBizPreview()">
+                <option value="sku">热门 SKU 置顶（余 2/3 席）</option>
+                <option value="ann">顶栏优惠公告（余 1 席）</option>
+                <option value="relay">API 排行推荐（余 2/4 席）</option>
+              </select>
+            </div>
+            <div class="field" style="margin:0;">
+              <label>投放周期</label>
+              <select class="clean-select" id="bizDur" onchange="updateBizPreview()">
+                <option value="7">7 天测试</option>
+                <option value="30">30 天包月（省 25%）</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field" style="margin-bottom:16px;">
+            <label>展示品牌名</label>
+            <input id="bizName" value="极光严选 AI" oninput="updateBizPreview()" />
+          </div>
+
+          <div style="margin-bottom:18px;">
+            <div class="mono" style="font-size:10.5px;color:var(--ink-3);margin-bottom:8px;">LIVE PREVIEW · 真实上线隔离效果</div>
+            <div class="ad-strip">
+              <div>
+                <div style="display:flex;align-items:center;gap:8px;">
+                  <span class="pill pill-ad" id="bpTag">置顶广告</span>
+                  <strong id="bpName">极光严选 AI</strong>
+                </div>
+                <div class="ad-sub" id="bpSub">Plus 月付直充 · 30 天质保赔付 · 到手 ¥99.00</div>
+              </div>
+              <span class="btn btn-ad btn-sm">广告预览 ↗</span>
+            </div>
+          </div>
+
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <div>
+              <div style="font-size:11.5px;color:var(--ink-3);">固定席位 · 审核通过后 5 分钟上线</div>
+              <div class="mono" style="font-size:26px;font-weight:700;color:var(--emerald);" id="bpPrice">¥89.00</div>
+            </div>
+            <button class="btn btn-emerald" onclick="previewBooking()">生成投放意向 →</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== VIEW 6: TRUST & LISTING ==================== -->
+<section id="view-trust" class="view">
+  <div class="ambient-top">
+    <div class="wrap-narrow">
+      <div style="margin-bottom:22px;">
+        <h1 style="font-size:32px;font-weight:700;letter-spacing:-0.025em;margin-bottom:6px;">防坑与入驻</h1>
+        <p style="font-size:14px;color:var(--ink-2);">以下为规则示例。表单仅生成本地草稿，不会上传或提交审核。</p>
+      </div>
+      <div class="underline-tabs" style="border-bottom:1px solid var(--border);margin-bottom:24px;">
+        <button class="u-tab active" data-ttab="rule" onclick="switchTrust('rule', this)">口径说明</button>
+        <button class="u-tab" data-ttab="appeal" onclick="switchTrust('appeal', this)">证据与 48h 申诉</button>
+        <button class="u-tab" data-ttab="join" onclick="switchTrust('join', this)">免费收录</button>
+      </div>
+
+      <div id="ttab-rule" class="two-col">
+        <div class="tile">
+          <div class="tile-title"><span>0–100 信用分权重</span></div>
+          <div class="growth-row"><span>AI 订阅 / 店铺</span><span style="color:var(--ink-2)">质保 30% · 申诉 30% · 域名 20% · 稳定 20%</span></div>
+          <div class="growth-row"><span>API 中转</span><span style="color:var(--ink-2)">指纹多计 35% · 可用/TTFT 30% · 域名 20% · 透明 15%</span></div>
+          <div class="growth-row"><span>GPU / Mac 托管</span><span style="color:var(--ink-2)">SLA 35% · 计费 25% · 规格网络 25% · 口碑 15%</span></div>
+        </div>
+        <div class="tile">
+          <div class="tile-title"><span>三条核心防坑规则</span></div>
+          <div class="growth-row"><span>剔除假低价</span><span style="color:var(--ink-2)">含「先找客服 / 占位」或偏离中位 &gt;65% 无质保</span></div>
+          <div class="growth-row"><span>样本量透明</span><span class="mono" style="color:var(--ink-2)">Limited &lt;20 · Growing 20–99 · Established ≥100</span></div>
+          <div class="growth-row"><span>商业隔离</span><span style="color:var(--ink-2)">所有广告位固定深蓝金色，绝不影响自然排序</span></div>
+        </div>
+      </div>
+
+      <div id="ttab-appeal" class="two-col" style="display:none;">
+        <div class="tile">
+          <div class="tile-title"><span>提交翻车 / 多计证据</span></div>
+          <form onsubmit="previewDraft(event)">
+            <div class="field"><label>店铺或 API 域名</label><input required placeholder="example.com" /></div>
+            <div class="field"><label>问题类型</label><select class="clean-select"><option>质保拒赔 / 跑路</option><option>API 隐藏多计 / 掺水</option><option>GPU / Mac 配置不符</option></select></div>
+            <div class="field"><label>脱敏说明</label><textarea required placeholder="请勿提交完整卡密或身份证号…"></textarea></div>
+            <button class="btn btn-mint btn-sm" type="submit">生成核验草稿</button>
+          </form>
+        </div>
+        <div class="tile">
+          <div class="tile-title"><span>商家 48h 申诉通道</span></div>
+          <form onsubmit="previewDraft(event)">
+            <div class="field"><label>商家域名</label><input required placeholder="yourshop.com" /></div>
+            <div class="field"><label>联系邮箱 / TG</label><input required placeholder="ops@yourshop.com" /></div>
+            <div class="field"><label>补充凭证说明</label><textarea required></textarea></div>
+            <button class="btn btn-ghost btn-sm" type="submit">生成申诉草稿</button>
+          </form>
+        </div>
+      </div>
+
+      <div id="ttab-join" class="tile" style="display:none;max-width:640px;">
+        <div class="tile-title"><span>申请免费收录（个人与小微店铺均可）</span></div>
+        <form onsubmit="previewDraft(event)">
+          <div class="two-col">
+            <div class="field"><label>店铺 / 平台名</label><input required placeholder="例如 青松 M4 托管" /></div>
+            <div class="field"><label>品类</label><select class="clean-select"><option>AI 订阅</option><option>API 中转</option><option>GPU 算力</option><option>Mac 托管</option></select></div>
+          </div>
+          <div class="field"><label>公开网址</label><input type="url" required placeholder="https://" /></div>
+          <div class="field"><label>质保 / SLA 简介</label><textarea required></textarea></div>
+          <button class="btn btn-emerald btn-sm" type="submit">生成收录申请草稿</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== VIEW 7: DETAIL ==================== -->
+<section id="view-detail" class="view">
+  <div class="ambient-top">
+    <div class="wrap-narrow">
+      <button class="btn btn-ghost btn-sm" style="margin-bottom:20px;" onclick="switchView('plaza')">← 返回比价广场</button>
+      <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:24px;">
+        <div>
+          <div style="display:flex;gap:8px;margin-bottom:10px;" id="detPills"></div>
+          <h1 style="font-size:32px;font-weight:700;letter-spacing:-0.025em;" id="detTitle"></h1>
+          <p style="font-size:14px;color:var(--ink-2);margin-top:6px;" id="detDesc"></p>
+        </div>
+        <div style="display:flex;gap:10px;">
+          <button class="btn btn-ghost btn-sm" id="watchBtn" onclick="toggleWatch()">降价提醒</button>
+          <button class="btn btn-mint btn-sm" id="detGoBtn">查看最低价</button>
+        </div>
+      </div>
+      <div class="anchor-3" id="detAnchors"></div>
+      <div class="board-head"><div class="cat-pills" id="detBuckets"></div>
+        <select aria-label="供应商排序" class="clean-select" id="detailSort" onchange="renderDetail(detailSafe)">
+          <option value="price">含费价从低到高</option><option value="credit">信用分从高到低</option>
+        </select>
+      </div>
+      <div id="detOffers"></div>
+    </div>
+  </div>
+</section>
+
+</main>
+<div class="wrap">
+  <footer>
+    <div><strong>TokenPulse</strong> · 智价雷达 · 不参与交易与资金担保</div>
+    <div class="foot-links">
+      <button onclick="switchView('business')">商务与 Pro</button>
+      <button onclick="switchView('trust')">口径与申诉</button>
+      <button onclick="switchView('compare')">全栈对比</button>
+      <span class="mono">演示数据 · 非交易报价</span>
+    </div>
+  </footer>
+</div>
+
+<!-- ==================== MODALS & TOAST ==================== -->
+<dialog class="modal-bg" id="cmdModal" aria-label="全局搜索" onclick="if(event.target===this)this.close()">
+  <div class="modal-box">
+    <input autofocus type="search" class="search-input" style="width:100%;margin-bottom:12px;" id="cmdInput" placeholder="搜索订阅、API、GPU、Mac 托管…" oninput="renderCmd()" />
+    <div id="cmdList" style="display:flex;flex-direction:column;gap:4px;"></div>
+  </div>
+</dialog>
+
+<dialog class="modal-bg" id="creditModal" aria-labelledby="cmTitle" onclick="if(event.target===this)this.close()">
+  <div class="modal-box">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;">
+      <strong id="cmTitle">信用分明细</strong>
+      <button class="icon-btn" aria-label="关闭" onclick="this.closest('dialog').close()">×</button>
+    </div>
+    <div id="cmBody"></div>
+  </div>
+</dialog>
+
+<div class="toast" role="status" id="toast"></div>
+
+<script src="compare.js"></script>
+<script src="app.js"></script>
 </body>
 </html>
